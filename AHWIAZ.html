@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PENYEMANGAT HIDUP</title>
+    <style>
+        body {
+            background: #111;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+        }
+        #quote {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        button {
+            background: #00bfff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+        }
+        button:hover {
+            background: #0095cc;
+        }
+    </style>
+</head>
+<body>
+    <div id="quote">tekan tombol untuk menampilkan quote</div>
+    <button onclick="getQuote()">Tampilkan Quote</button>
+
+ <script>
+    
+    let quotes = [
+        { text: "Jangan takut gagal, takutlah kalo gak nyoba sama sekali.", color: "linear-gradient(135deg, #ff5f6d, #ffc371)" },
+        { text: "Proses gak bakal ngkhianatin hasil, bro.", color: "linear-gradient(135deg, #00c6ff, #0072ff)" },
+        { text: "Kegagalan itu cuma latihan buat sukses.", color: "linear-gradient(135deg, #f7971e, #ffd200)" },
+        { text: "Fokus ke tujuan, bukan ke masalah.", color: "linear-gradient(135deg, #11998e, #38ef7d)" },
+        { text: "Lu bisa kok, asal lu niat terus jalanin!", color: "linear-gradient(135deg, #7F00FF, #E100FF)" }
+    ];
+
+    function getQuote() {
+        const quoteElement = document.getElementById("quote");
+        const body = document.body;
+
+        if (quotes.length > 0) {
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            const selected = quotes[randomIndex];
+
+          
+            quotes.splice(randomIndex, 1);
+
+           
+            quoteElement.classList.remove("show");
+            setTimeout(() => {
+                quoteElement.textContent = selected.text;
+                quoteElement.classList.add("show");
+
+             
+                body.style.background = selected.color;
+            }, 100);
+        } else {
+            
+            quoteElement.classList.remove("show");
+            setTimeout(() => {
+                quoteElement.textContent = "🔥 Semua quote udah keluar bro! Sekarang waktunya lu buktiin sendiri 💪";
+                quoteElement.classList.add("show");
+
+                
+                body.style.background = "linear-gradient(135deg, #000000, #434343)";
+            }, 100);
+
+          
+            const button = document.querySelector("button");
+            button.disabled = true;
+            button.style.background = "#555";
+            button.textContent = "Selesai!";
+        }
+    }
+
+    window.onload = () => {
+        document.getElementById("quote").classList.add("show");
+    };
+</script>
+</body>
+</html>
